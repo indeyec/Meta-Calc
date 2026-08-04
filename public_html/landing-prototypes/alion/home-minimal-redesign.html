@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Натяжные потолки под ключ в Новосибирске | Алион</title>
+  <meta name="description" content="Натяжные потолки под ключ в Новосибирске от 350 ₽/м². Монтаж 1–3 дня, гарантия 10 лет, 0% рассрочка. Бесплатный замер." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue: #1a4f9c;
+      --blue-deep: #143d7a;
+      --blue-soft: #e8f0fa;
+      --ink: #1c2430;
+      --muted: #5c6b7a;
+      --line: #d9e2ec;
+      --bg: #f5f7fa;
+      --white: #fff;
+      --ok: #1f8a5b;
+      --max: 1160px;
+      --radius: 10px;
+      --font: "Manrope", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.5;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    .wrap { width: min(100% - 2rem, var(--max)); margin-inline: auto; }
+
+    /* ——— Header (same blocks, cleaner) ——— */
+    .top {
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+    }
+    .top__row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 0;
+      flex-wrap: wrap;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .logo__mark {
+      width: 2.35rem;
+      height: 2.35rem;
+      border-radius: 8px;
+      background: linear-gradient(145deg, var(--blue), #3a7ad4);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+    .logo__text strong {
+      display: block;
+      color: var(--blue);
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+    }
+    .logo__text span {
+      font-size: 0.68rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .top__meta {
+      display: none;
+      color: var(--muted);
+      font-size: 0.85rem;
+      max-width: 16rem;
+    }
+    .top__actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .messengers {
+      display: flex;
+      gap: 0.35rem;
+    }
+    .messengers a {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .messengers .wa { background: #25d366; }
+    .messengers .tg { background: #2aabee; }
+    .messengers .mx { background: #6c5ce7; }
+    .phone {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.7rem 1.1rem;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn--outline {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: transparent;
+    }
+    .btn--outline:hover { background: var(--blue-soft); }
+    .btn--primary {
+      background: var(--blue);
+      color: #fff;
+    }
+    .btn--primary:hover { background: var(--blue-deep); }
+    .btn--light {
+      background: #fff;
+      color: var(--blue);
+    }
+    .btn--ghost {
+      background: transparent;
+      border-color: rgba(255,255,255,0.45);
+      color: #fff;
+    }
+
+    .nav {
+      background: #2b3340;
+      color: #fff;
+    }
+    .nav__row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 3rem;
+    }
+    .nav__links {
+      display: none;
+      gap: 1.15rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .nav__links a:hover { color: #9ec5ff; }
+    .nav__ask {
+      font-size: 0.85rem;
+      color: #c5d0db;
+      white-space: nowrap;
+    }
+    .nav__ask:hover { color: #fff; }
+    .nav__burger {
+      display: inline-flex;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #fff;
+      padding: 0.4rem 0.7rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* ——— Hero ——— */
+    .hero {
+      position: relative;
+      min-height: min(72vh, 560px);
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+      color: #fff;
+      isolation: isolate;
+    }
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+    }
+    .hero__bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero__veil {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(90deg, rgba(15, 30, 55, 0.82) 0%, rgba(15, 30, 55, 0.45) 55%, rgba(15, 30, 55, 0.25) 100%);
+    }
+    .hero__content { padding: 3.5rem 0; max-width: 36rem; }
+    .hero__brand {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #9ec5ff;
+      margin-bottom: 0.65rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.65rem, 3.5vw, 2.45rem);
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+    }
+    .hero__price {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+    }
+    .hero__price span { color: #9ec5ff; }
+    .hero__lead {
+      color: rgba(255,255,255,0.88);
+      margin-bottom: 1.35rem;
+      max-width: 34ch;
+    }
+    .hero__cta { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+    .hero__dots {
+      display: flex;
+      gap: 0.4rem;
+      margin-top: 1.75rem;
+    }
+    .hero__dots span {
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.35);
+    }
+    .hero__dots span.is-active { background: #fff; }
+
+    /* Promo strip — one instead of many forms */
+    .promo {
+      background: var(--blue);
+      color: #fff;
+      padding: 0.85rem 0;
+      font-size: 0.92rem;
+    }
+    .promo__row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+    }
+    .promo strong { font-weight: 800; }
+
+    /* Sections */
+    section { padding: 3.25rem 0; }
+    .section-title {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+    .section-title h2 {
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+    }
+    .section-title p {
+      color: var(--muted);
+      max-width: 40rem;
+      margin-inline: auto;
+    }
+
+    /* Why us — same 6 points, cleaner grid */
+    .why {
+      display: grid;
+      gap: 0.85rem;
+    }
+    .why__item {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.2rem;
+    }
+    .why__item h3 {
+      color: var(--blue);
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.35rem;
+    }
+    .why__item p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Catalog */
+    .catalog {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover {
+      border-color: #b7c9de;
+      box-shadow: 0 8px 24px rgba(26, 79, 156, 0.08);
+    }
+    .card img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      background: var(--blue-soft);
+    }
+    .card__body {
+      padding: 0.85rem 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      flex: 1;
+    }
+    .card__body h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .card__price {
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-top: auto;
+    }
+    .card__more {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .card:hover .card__more { color: var(--blue); }
+
+    /* Calculator */
+    .calc {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: clamp(1.25rem, 3vw, 1.75rem);
+      display: grid;
+      gap: 1.25rem;
+    }
+    .calc h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .calc p { color: var(--muted); font-size: 0.95rem; }
+    .form { display: grid; gap: 0.75rem; }
+    .form label {
+      display: grid;
+      gap: 0.3rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .form input,
+    .form select {
+      padding: 0.75rem 0.85rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      outline: none;
+    }
+    .form input:focus,
+    .form select:focus { border-color: var(--blue); }
+    .form__check {
+      display: flex;
+      gap: 0.5rem;
+      align-items: flex-start;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .form__check input { margin-top: 0.15rem; }
+    .calc__total {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+    .calc__total span { color: var(--blue); }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      text-align: center;
+    }
+    .stats__item strong {
+      display: block;
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      color: var(--blue);
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+    .stats__item span {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+
+    /* Gallery strip */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.6rem;
+    }
+    .gallery figure {
+      overflow: hidden;
+      border-radius: var(--radius);
+      aspect-ratio: 4/3;
+      background: var(--line);
+    }
+    .gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Lead CTA */
+    .lead-cta {
+      background: var(--blue);
+      color: #fff;
+      border-radius: 12px;
+      padding: clamp(1.4rem, 3vw, 2rem);
+      display: grid;
+      gap: 1.25rem;
+    }
+    .lead-cta h2 {
+      font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+    }
+    .lead-cta p { color: rgba(255,255,255,0.88); }
+    .lead-cta .form input {
+      border: 0;
+    }
+    .lead-cta .form__check { color: rgba(255,255,255,0.8); }
+
+    /* Partners */
+    .partners {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+    .partners span {
+      padding: 0.65rem 1rem;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* SEO text — collapsed by default for UX */
+    .seo {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+    }
+    .seo details summary {
+      cursor: pointer;
+      font-weight: 800;
+      list-style: none;
+    }
+    .seo details summary::-webkit-details-marker { display: none; }
+    .seo details[open] summary { margin-bottom: 0.75rem; }
+    .seo details p,
+    .seo details li {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .seo details ul {
+      margin: 0.6rem 0 0 1.1rem;
+    }
+    .seo details li { margin-bottom: 0.35rem; }
+
+    footer {
+      background: #2b3340;
+      color: #c5d0db;
+      padding: 2.5rem 0 5.5rem;
+      font-size: 0.9rem;
+    }
+    .footer__grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+    .footer__grid strong {
+      display: block;
+      color: #fff;
+      margin-bottom: 0.4rem;
+    }
+    .footer__grid a:hover { color: #fff; }
+    .footer__copy {
+      margin-top: 1.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      font-size: 0.8rem;
+      color: #8a97a6;
+    }
+
+    /* Cookie + mobile dock — less overlap */
+    .cookie {
+      position: fixed;
+      left: 1rem;
+      bottom: 4.75rem;
+      z-index: 40;
+      width: min(100% - 2rem, 320px);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1rem;
+      box-shadow: 0 12px 32px rgba(28, 36, 48, 0.14);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .cookie p { margin-bottom: 0.75rem; }
+    .cookie[hidden] { display: none; }
+
+    .dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom));
+      background: rgba(245, 247, 250, 0.96);
+      border-top: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+    }
+
+    @media (min-width: 640px) {
+      .catalog { grid-template-columns: repeat(3, 1fr); }
+      .why { grid-template-columns: repeat(2, 1fr); }
+      .gallery { grid-template-columns: repeat(4, 1fr); }
+      .stats { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    @media (min-width: 900px) {
+      .top__meta { display: block; }
+      .nav__links { display: flex; }
+      .nav__burger { display: none; }
+      .why { grid-template-columns: repeat(3, 1fr); }
+      .catalog { grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+      .calc { grid-template-columns: 1.1fr 1fr; align-items: start; }
+      .lead-cta { grid-template-columns: 1fr 1fr; align-items: center; }
+      .footer__grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
+      .dock { display: none; }
+      .cookie { bottom: 1rem; }
+      footer { padding-bottom: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Шапка: те же блоки, меньше визуального шума -->
+  <header class="top">
+    <div class="wrap top__row">
+      <a class="logo" href="#top" aria-label="Алион — на главную">
+        <span class="logo__mark" aria-hidden="true">А</span>
+        <span class="logo__text">
+          <strong>АЛИОН</strong>
+          <span>Многопрофильная компания</span>
+        </span>
+      </a>
+      <p class="top__meta">Новосибирск, ЖК «Александровский сад»<br />Сибирская улица, 57</p>
+      <div class="top__actions">
+        <div class="messengers" aria-label="Мессенджеры">
+          <a class="wa" href="https://novosibirsk-potolki.ru/" title="WhatsApp">WA</a>
+          <a class="tg" href="https://novosibirsk-potolki.ru/" title="Telegram">TG</a>
+          <a class="mx" href="https://novosibirsk-potolki.ru/" title="MAX">MX</a>
+        </div>
+        <a class="phone" href="tel:+73832078847">8 (383) 207-88-47</a>
+        <a class="btn btn--outline" href="#lead">Заказать звонок</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Основное меню">
+    <div class="wrap nav__row">
+      <div class="nav__links">
+        <a href="#catalog">Виды потолков</a>
+        <a href="#why">Услуги</a>
+        <a href="#calc">Цены</a>
+        <a href="#promo">Акции</a>
+        <a href="#portfolio">Отзывы</a>
+        <a href="#about">О компании</a>
+        <a href="#seo">Блог</a>
+        <a href="#lead">Контакты</a>
+      </div>
+      <button class="nav__burger" type="button">Меню</button>
+      <a class="nav__ask" href="#lead">Задать вопрос</a>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section class="hero" aria-label="Главный баннер">
+      <div class="hero__bg">
+        <img
+          src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=80"
+          alt="Интерьер с натяжным потолком"
+          width="1800"
+          height="1100"
+        />
+      </div>
+      <div class="hero__veil" aria-hidden="true"></div>
+      <div class="wrap hero__content">
+        <p class="hero__brand">Алион · Новосибирск</p>
+        <h1>Натяжные потолки под ключ в Новосибирске</h1>
+        <p class="hero__price">от <span>350 ₽/м²</span> · 0% рассрочка</p>
+        <p class="hero__lead">Монтаж 1–3 дня, гарантия 10 лет, бесплатный замер по городу и НСО.</p>
+        <div class="hero__cta">
+          <a class="btn btn--light" href="#calc">Рассчитать стоимость</a>
+          <a class="btn btn--ghost" href="#lead">Вызвать специалиста</a>
+        </div>
+        <div class="hero__dots" aria-hidden="true">
+          <span class="is-active"></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="promo" id="promo">
+      <div class="wrap promo__row">
+        <p><strong>Летний сезон скидок:</strong> при заказе всей квартиры — потолок в ванную в подарок · скидка 10% при заказе в день замера</p>
+        <a class="btn btn--light" href="#lead" style="padding:0.55rem 0.95rem; font-size:0.88rem;">Получить скидку</a>
+      </div>
+    </div>
+
+    <section id="why">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>Почему натяжные потолки лучше заказать у нас</h2>
+          <p>Те же преимущества, что на текущем сайте — в более читаемой сетке.</p>
+        </div>
+        <div class="why">
+          <article class="why__item">
+            <h3>Сервис</h3>
+            <p>Бесплатное обслуживание и слив воды с натяжных потолков в Новосибирске.</p>
+          </article>
+          <article class="why__item">
+            <h3>Качество</h3>
+            <p>10 лет гарантии на все натяжные потолки от нашей компании.</p>
+          </article>
+          <article class="why__item">
+            <h3>Экологичность</h3>
+            <p>Материалы экологичны и пожаробезопасны, есть сертификаты соответствия.</p>
+          </article>
+          <article class="why__item">
+            <h3>Сроки 1–3 дня</h3>
+            <p>Если срываем сроки — возвращаем 10% от стоимости договора.</p>
+          </article>
+          <article class="why__item">
+            <h3>Производство</h3>
+            <p>Собственное производство — без переплаты посредникам.</p>
+          </article>
+          <article class="why__item">
+            <h3>Безопасность</h3>
+            <p>Профессиональное оборудование, при необходимости — без газа. Монтаж без пыли.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog" style="padding-top:0;">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>Примеры натяжных потолков с установкой</h2>
+          <p>Популярные виды с ценами «от» — как в каталоге на сайте.</p>
+        </div>
+        <div class="catalog">
+          <a class="card" href="https://novosibirsk-potolki.ru/">
+            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=600&q=80" alt="Матовые" />
+            <div class="card__body">
+              <h3>Матовые натяжные потолки</h3>
+              <p class="card__price">от 200 ₽/м²</p>
+              <span class="card__more">Подробнее →</span>
+            </div>
+          </a>
+          <a class="card" href="https://novosibirsk-potolki.ru/">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=80" alt="Глянцевые" />
+            <div class="card__body">
+              <h3>Глянцевые натяжные потолки</h3>
+              <p class="card__price">от 250 ₽/м²</p>
+              <span class="card__more">Подробнее →</span>
+            </div>
+          </a>
+          <a class="card" href="https://novosibirsk-potolki.ru/">
+            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=600&q=80" alt="Сатиновые" />
+            <div class="card__body">
+              <h3>Сатиновые натяжные потолки</h3>
+              <p class="card__price">от 200 ₽/м²</p>
+              <span class="card__more">Подробнее →</span>
+            </div>
+          </a>
+          <a class="card" href="https://novosibirsk-potolki.ru/">
+            <img src="https://images.unsplash.com/photo-1556912173-46c336c7fd55?auto=format&fit=crop&w=600&q=80" alt="Тканевые" />
+            <div class="card__body">
+              <h3>Тканевые натяжные потолки</h3>
+              <p class="card__price">от 1800 ₽/м²</p>
+              <span class="card__more">Подробнее →</span>
+            </div>
+          </a>
+          <a class="card" href="https://novosibirsk-potolki.ru/dvyxyrovnye-potolki">
+            <img src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=600&q=80" alt="Двухуровневые" />
+            <div class="card__body">
+              <h3>Двухуровневые натяжные потолки</h3>
+              <p class="card__price">от 2500 ₽/мп</p>
+              <span class="card__more">Подробнее →</span>
+            </div>
+          </a>
+          <a class="card" href="https://novosibirsk-potolki.ru/">
+            <img src="https://images.unsplash.com/photo-1600607687641-cce0dce34823?auto=format&fit=crop&w=600&q=80" alt="С подсветкой" />
+            <div class="card__body">
+              <h3>Натяжные потолки с подсветкой</h3>
+              <p class="card__price">от 1400 ₽/мп</p>
+              <span class="card__more">Подробнее →</span>
+            </div>
+          </a>
+          <a class="card" href="https://novosibirsk-potolki.ru/">
+            <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=600&q=80" alt="Парящие" />
+            <div class="card__body">
+              <h3>Парящие натяжные потолки</h3>
+              <p class="card__price">от 900 ₽/мп</p>
+              <span class="card__more">Подробнее →</span>
+            </div>
+          </a>
+          <a class="card" href="https://novosibirsk-potolki.ru/">
+            <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=600&q=80" alt="Фотопечать" />
+            <div class="card__body">
+              <h3>Натяжные потолки с фотопечатью</h3>
+              <p class="card__price">от 1400 ₽/м²</p>
+              <span class="card__more">Подробнее →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="calc">
+      <div class="wrap">
+        <div class="calc">
+          <div>
+            <h2>Расчёт стоимости натяжного потолка</h2>
+            <p style="margin-top:0.5rem;">Выберите материал и площадь — получите ориентир. Точную смету дадим после бесплатного замера.</p>
+            <p class="calc__total" style="margin-top:1.25rem;">Итого: <span id="total">—</span></p>
+          </div>
+          <form class="form" id="calc-form" action="#" method="post">
+            <label>
+              Материал
+              <select id="material" name="material">
+                <option value="350">Матовый — от 350 ₽/м²</option>
+                <option value="250">Глянцевый — от 250 ₽/м²</option>
+                <option value="200">Сатиновый — от 200 ₽/м²</option>
+                <option value="1800">Тканевый — от 1800 ₽/м²</option>
+                <option value="1400">С фотопечатью — от 1400 ₽/м²</option>
+                <option value="2500">Двухуровневые — от 2500 ₽/мп*</option>
+              </select>
+            </label>
+            <label>
+              Площадь помещения, м²
+              <input id="area" name="area" type="number" min="1" step="0.1" placeholder="Например, 18" required />
+            </label>
+            <label>
+              Ваше имя*
+              <input name="name" type="text" required autocomplete="name" />
+            </label>
+            <label>
+              Телефон*
+              <input name="phone" type="tel" required autocomplete="tel" placeholder="+7 ___ ___-__-__" />
+            </label>
+            <label class="form__check">
+              <input type="checkbox" required checked />
+              <span>Согласен с пользовательским соглашением и политикой ПДн</span>
+            </label>
+            <button class="btn btn--primary" type="submit">Отправить заявку</button>
+            <p style="font-size:0.78rem;color:var(--muted);">* Для двухуровневых итог ориентировочный: считается как «цена × площадь» для сравнения. Точный расчёт — по погонным метрам после замера.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" style="padding-top:0;">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>Алион — натяжные потолки в Новосибирске и области</h2>
+        </div>
+        <div class="stats">
+          <div class="stats__item"><strong>11</strong><span>Лет на рынке</span></div>
+          <div class="stats__item"><strong>99</strong><span>Цветов и фактур</span></div>
+          <div class="stats__item"><strong>8</strong><span>Бригад специалистов</span></div>
+          <div class="stats__item"><strong>10</strong><span>Лет гарантии</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio" style="padding-top:0;">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>Натяжные потолки в Новосибирске и НСО</h2>
+          <p>Фрагмент портфолио — работы компании.</p>
+        </div>
+        <div class="gallery">
+          <figure><img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?auto=format&fit=crop&w=700&q=80" alt="Работа 1" /></figure>
+          <figure><img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=700&q=80" alt="Работа 2" /></figure>
+          <figure><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=700&q=80" alt="Работа 3" /></figure>
+          <figure><img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=700&q=80" alt="Работа 4" /></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="lead">
+      <div class="wrap">
+        <div class="lead-cta">
+          <div>
+            <h2>Бесплатный вызов специалиста в Новосибирске</h2>
+            <p>Оставьте номер — перезвоним и согласуем замер. Телефон: <a href="tel:+73832078847" style="color:#fff;font-weight:800;">8 (383) 207-88-47</a></p>
+          </div>
+          <form class="form" action="#" method="post" onsubmit="event.preventDefault(); alert('Заявка принята (прототип).');">
+            <label style="color:rgba(255,255,255,0.85);">
+              Телефон*
+              <input type="tel" name="phone" required placeholder="+7 ___ ___-__-__" autocomplete="tel" />
+            </label>
+            <label class="form__check">
+              <input type="checkbox" required checked />
+              <span>Согласен с условиями и политикой ПДн</span>
+            </label>
+            <button class="btn btn--light" type="submit">Вызвать специалиста</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:0;">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>Партнёры и сертификаты</h2>
+        </div>
+        <div class="partners">
+          <span>Спектр</span>
+          <span>Фламп</span>
+          <span>Сибакадемстрой</span>
+          <span>Ясный берег</span>
+          <span>Дивнострой</span>
+          <span>MSD</span>
+          <span>Deken</span>
+          <span>Teqtum</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="seo" style="padding-top:0;">
+      <div class="wrap">
+        <div class="seo">
+          <details>
+            <summary>Купить натяжные потолки «под ключ» в Новосибирске — подробнее</summary>
+            <p>Натяжной потолок — стильный элемент отделки и разумное вложение при ремонте. Компания Алион предлагает установку недорогого качественного потолка, который прослужит долгие годы.</p>
+            <p style="margin-top:0.65rem;"><strong>Стоимость зависит от:</strong></p>
+            <ul>
+              <li>материала (ПВХ или ткань);</li>
+              <li>сложности конфигурации помещения;</li>
+              <li>вида потолка и дополнительных работ (двухуровневые, свет, эффекты).</li>
+            </ul>
+            <p style="margin-top:0.65rem;">Цена за метр одна из демократичных в Новосибирске — материалы изготавливаем на собственном производстве.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer__grid">
+      <div>
+        <strong>Алион</strong>
+        Натяжные потолки под ключ в Новосибирске и НСО
+      </div>
+      <div>
+        <strong>Контакты</strong>
+        <a href="mailto:alion-nsk@mail.ru">alion-nsk@mail.ru</a><br />
+        <a href="tel:+73833805288">8 (383) 380-52-88</a><br />
+        <a href="tel:+73832078847">8 (383) 207-88-47</a>
+      </div>
+      <div>
+        <strong>Адрес</strong>
+        г. Новосибирск, Сибирская, 57
+      </div>
+      <div>
+        <strong>Разделы</strong>
+        <a href="#catalog">Виды потолков</a><br />
+        <a href="#calc">Цены</a><br />
+        <a href="#promo">Акции</a><br />
+        <a href="#lead">Контакты</a>
+      </div>
+    </div>
+    <div class="wrap footer__copy">
+      Прототип редизайна главной · структура и тексты близки к <a href="https://novosibirsk-potolki.ru/" style="color:#9ec5ff;">novosibirsk-potolki.ru</a>
+    </div>
+  </footer>
+
+  <div class="cookie" id="cookie" role="dialog" aria-label="Cookie">
+    <p>Мы используем cookie и Яндекс.Метрику, чтобы улучшать сайт. Продолжая пользоваться сайтом, вы соглашаетесь с этим.</p>
+    <button class="btn btn--primary" type="button" style="width:100%;" onclick="document.getElementById('cookie').hidden=true">Принять</button>
+  </div>
+
+  <div class="dock" aria-label="Быстрые действия">
+    <a class="btn btn--outline" href="tel:+73832078847">Позвонить</a>
+    <a class="btn btn--primary" href="#lead">Заявка</a>
+  </div>
+
+  <script>
+    (function () {
+      var area = document.getElementById("area");
+      var material = document.getElementById("material");
+      var total = document.getElementById("total");
+      function calc() {
+        var a = parseFloat(area.value);
+        var p = parseFloat(material.value);
+        if (!a || a <= 0) { total.textContent = "—"; return; }
+        total.textContent = Math.round(a * p).toLocaleString("ru-RU") + " ₽";
+      }
+      area.addEventListener("input", calc);
+      material.addEventListener("change", calc);
+
+      document.getElementById("calc-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        alert("Заявка отправлена (прототип). Итого ориентир: " + total.textContent);
+      });
+
+      var burger = document.querySelector(".nav__burger");
+      var links = document.querySelector(".nav__links");
+      burger.addEventListener("click", function () {
+        if (getComputedStyle(links).display === "none") {
+          links.style.display = "flex";
+          links.style.flexDirection = "column";
+          links.style.padding = "0.5rem 0 0.85rem";
+          links.style.width = "100%";
+          burger.closest(".nav__row").style.flexWrap = "wrap";
+        } else if (window.innerWidth < 900) {
+          links.style.display = "none";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

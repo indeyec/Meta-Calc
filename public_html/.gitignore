@@ -1,0 +1,9 @@
+node_modules/
+dist/
+ready-site/
+hosting/
+.scratch/
+*.local
+.env
+.DS_Store
+*.zip

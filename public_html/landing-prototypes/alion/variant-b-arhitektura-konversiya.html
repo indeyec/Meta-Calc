@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Двухуровневые потолки под ключ — Алион | Новосибирск</title>
+  <meta name="description" content="Заказать двухуровневые натяжные потолки в Новосибирске: от 2500 ₽/мп, монтаж 1–3 дня, гарантия 10 лет, бесплатный замер." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f5f4f0;
+      --paper-2: #ebe8e1;
+      --ink: #1c2126;
+      --muted: #5f6870;
+      --line: rgba(28, 33, 38, 0.14);
+      --accent: #0f7a62;
+      --accent-2: #0b5f4c;
+      --signal: #d97706;
+      --max: 1180px;
+      --font-display: "Syne", system-ui, sans-serif;
+      --font-body: "IBM Plex Sans", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      color: var(--ink);
+      background:
+        repeating-linear-gradient(
+          -12deg,
+          transparent,
+          transparent 18px,
+          rgba(28, 33, 38, 0.015) 18px,
+          rgba(28, 33, 38, 0.015) 19px
+        ),
+        linear-gradient(180deg, #f7f6f2 0%, var(--paper) 40%, #f1efe9 100%);
+      line-height: 1.5;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    .wrap { width: min(100% - 2rem, var(--max)); margin-inline: auto; }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes lineGrow {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .anim { animation: slideIn 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+    .anim-d1 { animation-delay: 0.1s; }
+    .anim-d2 { animation-delay: 0.2s; }
+    .anim-d3 { animation-delay: 0.32s; }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(245, 244, 240, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header__row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 4rem;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+    }
+    .brand__name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+    .brand__tag {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      display: none;
+    }
+    .header__right {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .header__phone {
+      display: none;
+      font-weight: 700;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.8rem 1.15rem;
+      border: 1px solid transparent;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn--fill {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn--fill:hover { background: var(--accent-2); }
+    .btn--line {
+      background: transparent;
+      border-color: var(--line);
+    }
+    .btn--line:hover { border-color: var(--ink); }
+    .btn--dark {
+      background: var(--ink);
+      color: #fff;
+    }
+    .btn--dark:hover { background: #000; }
+
+    /* Hero — full bleed */
+    .hero {
+      position: relative;
+      min-height: min(100svh, 860px);
+      display: grid;
+      align-items: stretch;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+    }
+    .hero__bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+    }
+    .hero__shade {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(90deg, rgba(15, 18, 22, 0.78) 0%, rgba(15, 18, 22, 0.45) 48%, rgba(15, 18, 22, 0.25) 100%),
+        linear-gradient(180deg, rgba(15, 18, 22, 0.2) 0%, rgba(15, 18, 22, 0.55) 100%);
+    }
+    .hero__frame {
+      width: min(100% - 2rem, var(--max));
+      margin: 0 auto;
+      padding: 5.5rem 0 3rem;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: inherit;
+    }
+    .hero__brand {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(3rem, 10vw, 6.5rem);
+      line-height: 0.88;
+      letter-spacing: -0.045em;
+      text-transform: uppercase;
+      margin-bottom: 1.1rem;
+    }
+    .hero__brand span {
+      display: inline-block;
+      border-bottom: 4px solid var(--signal);
+      transform-origin: left;
+      animation: lineGrow 0.9s 0.35s ease both;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.45rem, 3.2vw, 2.2rem);
+      max-width: 18ch;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.8rem;
+    }
+    .hero__text {
+      max-width: 36ch;
+      color: rgba(255,255,255,0.86);
+      margin-bottom: 1.4rem;
+      font-size: 1.05rem;
+    }
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-bottom: 1.6rem;
+    }
+    .hero__stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      max-width: 520px;
+      border-top: 1px solid rgba(255,255,255,0.22);
+      padding-top: 1rem;
+    }
+    .hero__stats strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+    .hero__stats span {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.72);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Proof strip */
+    .proof {
+      background: var(--ink);
+      color: rgba(255,255,255,0.88);
+      padding: 0.95rem 0;
+      font-size: 0.92rem;
+    }
+    .proof__row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      justify-content: space-between;
+    }
+    .proof strong { color: #fff; }
+
+    section { padding: 4.25rem 0; }
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.55rem;
+    }
+    .title {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3.4vw, 2.55rem);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 0.7rem;
+      max-width: 18ch;
+    }
+    .lead {
+      color: var(--muted);
+      max-width: 46ch;
+      margin-bottom: 2rem;
+    }
+
+    /* Offer grid — not cards: open rows */
+    .offer {
+      display: grid;
+      gap: 0;
+      border-top: 1px solid var(--line);
+    }
+    .offer__item {
+      display: grid;
+      grid-template-columns: 3.2rem 1fr;
+      gap: 0.85rem;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .offer__item b {
+      font-family: var(--font-display);
+      color: var(--accent);
+      font-size: 1.15rem;
+    }
+    .offer__item h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.25rem;
+    }
+    .offer__item p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Visual split */
+    .split {
+      display: grid;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .split__media {
+      position: relative;
+      min-height: 280px;
+      overflow: hidden;
+      background: var(--paper-2);
+    }
+    .split__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      min-height: 280px;
+    }
+    .split__badge {
+      position: absolute;
+      left: 1rem;
+      bottom: 1rem;
+      background: rgba(245, 244, 240, 0.94);
+      padding: 0.65rem 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      animation: floatY 4.5s ease-in-out infinite;
+    }
+
+    /* Conversion block */
+    .convert {
+      display: grid;
+      gap: 1.5rem;
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: clamp(1.25rem, 3vw, 2rem);
+    }
+    .price-xl {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      letter-spacing: -0.04em;
+      line-height: 0.95;
+    }
+    .price-xl small {
+      display: block;
+      margin-top: 0.55rem;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--muted);
+      letter-spacing: 0;
+      font-weight: 500;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 1rem 0 0.25rem;
+    }
+    .chip {
+      padding: 0.4rem 0.7rem;
+      border: 1px solid var(--line);
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: var(--paper);
+    }
+    .form { display: grid; gap: 0.7rem; }
+    .form label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .form input,
+    .form select {
+      width: 100%;
+      padding: 0.85rem 0.95rem;
+      border: 1px solid var(--line);
+      background: #fff;
+      outline: none;
+    }
+    .form input:focus,
+    .form select:focus { border-color: var(--accent); }
+    .form__legal {
+      display: flex;
+      gap: 0.5rem;
+      align-items: flex-start;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .form__legal input { margin-top: 0.15rem; }
+    .form__ok {
+      font-size: 0.85rem;
+      color: var(--accent-2);
+      font-weight: 600;
+    }
+
+    /* Timeline */
+    .timeline {
+      display: grid;
+      gap: 0;
+      counter-reset: step;
+    }
+    .timeline__item {
+      display: grid;
+      grid-template-columns: 1.6rem 1fr;
+      gap: 1rem;
+      padding: 1.1rem 0;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+    }
+    .timeline__dot {
+      width: 0.7rem;
+      height: 0.7rem;
+      margin-top: 0.45rem;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(15, 122, 98, 0.15);
+    }
+    .timeline__item h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+    }
+    .timeline__item p { color: var(--muted); }
+
+    /* Materials */
+    .materials {
+      display: grid;
+      gap: 0.75rem;
+    }
+    .mat {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .mat h3 { font-size: 1rem; margin-bottom: 0.2rem; }
+    .mat p { color: var(--muted); font-size: 0.9rem; }
+    .mat__price {
+      font-family: var(--font-display);
+      font-weight: 700;
+      white-space: nowrap;
+      color: var(--accent-2);
+    }
+
+    /* FAQ */
+    .faq details {
+      border-bottom: 1px solid var(--line);
+      padding: 1rem 0;
+    }
+    .faq summary {
+      cursor: pointer;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after {
+      content: "";
+      width: 0.55rem;
+      height: 0.55rem;
+      border-right: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+      transform: rotate(45deg);
+      margin-top: 0.25rem;
+      flex-shrink: 0;
+    }
+    .faq details[open] summary::after { transform: rotate(-135deg); margin-top: 0.5rem; }
+    .faq details p {
+      margin-top: 0.65rem;
+      color: var(--muted);
+      max-width: 60ch;
+    }
+
+    /* Bottom CTA band */
+    .band {
+      background:
+        linear-gradient(120deg, rgba(15, 122, 98, 0.12), transparent 40%),
+        var(--paper-2);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 3.5rem 0;
+    }
+    .band__row {
+      display: grid;
+      gap: 1.25rem;
+      align-items: center;
+    }
+    .band h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      letter-spacing: -0.03em;
+      max-width: 14ch;
+    }
+
+    footer {
+      padding: 2.5rem 0 5.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer__grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+    .footer__grid strong {
+      color: var(--ink);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 0.5rem;
+      padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
+      background: rgba(245, 244, 240, 0.96);
+      border-top: 1px solid var(--line);
+    }
+
+    @media (min-width: 760px) {
+      .brand__tag, .header__phone { display: inline; }
+      .offer { grid-template-columns: 1fr 1fr; column-gap: 2.5rem; }
+      .split { grid-template-columns: 1.1fr 0.9fr; gap: 2.5rem; }
+      .convert { grid-template-columns: 1fr 1fr; align-items: start; }
+      .materials { grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+      .band__row {
+        grid-template-columns: 1fr auto;
+        justify-content: space-between;
+      }
+      .footer__grid {
+        grid-template-columns: 1.4fr 1fr 1fr;
+      }
+      .dock { display: none; }
+      footer { padding-bottom: 2.5rem; }
+    }
+
+    @media (min-width: 980px) {
+      .timeline {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.25rem;
+        border-top: 1px solid var(--line);
+        padding-top: 1.25rem;
+      }
+      .timeline__item {
+        border: 0;
+        grid-template-columns: 1fr;
+        padding: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="wrap header__row">
+      <a class="brand" href="#top">
+        <span class="brand__name">Алион</span>
+        <span class="brand__tag">Новосибирск</span>
+      </a>
+      <div class="header__right">
+        <a class="header__phone" href="tel:+73832078847">8 (383) 207-88-47</a>
+        <a class="btn btn--fill" href="#calc">Бесплатный замер</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Hero">
+      <div class="hero__bg">
+        <img
+          src="https://images.unsplash.com/photo-1600210492493-0946911123ea?auto=format&fit=crop&w=1800&q=80"
+          alt="Интерьер с акцентом на потолок и архитектурный свет"
+          width="1800"
+          height="1200"
+        />
+      </div>
+      <div class="hero__shade" aria-hidden="true"></div>
+      <div class="hero__frame">
+        <p class="hero__brand anim"><span>Алион</span></p>
+        <h1 class="anim anim-d1">Двухуровневые натяжные потолки под ключ</h1>
+        <p class="hero__text anim anim-d2">
+          Проектируем уровни и свет так, чтобы комната выглядела дороже — без гипсокартона и долгих работ.
+        </p>
+        <div class="hero__actions anim anim-d3">
+          <a class="btn btn--fill" href="#calc">Получить смету</a>
+          <a class="btn btn--line" href="#works" style="border-color: rgba(255,255,255,0.35); color:#fff;">Смотреть решения</a>
+        </div>
+        <div class="hero__stats anim anim-d3">
+          <div>
+            <strong>от 2500 ₽</strong>
+            <span>за мп</span>
+          </div>
+          <div>
+            <strong>1–3 дня</strong>
+            <span>монтаж</span>
+          </div>
+          <div>
+            <strong>10 лет</strong>
+            <span>гарантия</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="proof">
+      <div class="wrap proof__row">
+        <span><strong>С 2010</strong> на рынке Новосибирска</span>
+        <span><strong>Собственное</strong> производство полотен</span>
+        <span><strong>8 бригад</strong> мастеров</span>
+        <span><strong>Бесплатный</strong> слив воды и сервис</span>
+      </div>
+    </div>
+
+    <section id="why">
+      <div class="wrap">
+        <p class="eyebrow">Задача → решение</p>
+        <h2 class="title">Не «ещё один потолок», а рабочий инструмент интерьера</h2>
+        <p class="lead">Двухуровневая конструкция закрывает технические проблемы и одновременно задаёт характер комнаты.</p>
+        <div class="offer">
+          <article class="offer__item">
+            <b>01</b>
+            <div>
+              <h3>Скрыть коммуникации</h3>
+              <p>Вентиляция, проводка, перепады плиты — уходят в каркас, на виду остаётся ровная плоскость.</p>
+            </div>
+          </article>
+          <article class="offer__item">
+            <b>02</b>
+            <div>
+              <h3>Собрать свет</h3>
+              <p>Контур, точки, треки, световые линии — схема под сценарии «день / вечер / кино».</p>
+            </div>
+          </article>
+          <article class="offer__item">
+            <b>03</b>
+            <div>
+              <h3>Зонировать комнату</h3>
+              <p>Уровень отделяет зону отдыха от прохода — без стен и лишнего визуального шума.</p>
+            </div>
+          </article>
+          <article class="offer__item">
+            <b>04</b>
+            <div>
+              <h3>Получить срок и гарантию</h3>
+              <p>Монтаж 1–3 дня, гарантия 10 лет. Срыв сроков — возврат 10% по договору.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="works" style="padding-top: 0;">
+      <div class="wrap split">
+        <div class="split__media">
+          <img
+            src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=1400&q=80"
+            alt="Пример интерьера с акцентом на верхний уровень"
+          />
+          <div class="split__badge">Гостиная · комбинированный уровень</div>
+        </div>
+        <div>
+          <p class="eyebrow">Материалы</p>
+          <h2 class="title">Глянец, мат или сатин — под задачу комнаты</h2>
+          <p class="lead" style="margin-bottom: 1rem;">
+            Глянец расширяет пространство, мат даёт спокойный свет, сатин мягко меняет оттенок в зависимости от освещения.
+          </p>
+          <div class="materials">
+            <div class="mat">
+              <div>
+                <h3>Матовые / сатиновые</h3>
+                <p>Для спален и спокойных интерьеров</p>
+              </div>
+              <div class="mat__price">от 200 ₽/м²</div>
+            </div>
+            <div class="mat">
+              <div>
+                <h3>Глянцевые</h3>
+                <p>Зрительно поднимают потолок</p>
+              </div>
+              <div class="mat__price">от 250 ₽/м²</div>
+            </div>
+            <div class="mat">
+              <div>
+                <h3>С подсветкой</h3>
+                <p>Контур, парящий эффект</p>
+              </div>
+              <div class="mat__price">от 1400 ₽/мп</div>
+            </div>
+            <div class="mat">
+              <div>
+                <h3>Двухуровневые</h3>
+                <p>Каркас + полотно «под ключ»</p>
+              </div>
+              <div class="mat__price">от 2500 ₽/мп</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calc">
+      <div class="wrap">
+        <p class="eyebrow">Расчёт</p>
+        <h2 class="title">Смета под ваш периметр и свет</h2>
+        <p class="lead">Без квиза на 12 шагов: один экран — и мы перезваниваем с ориентиром и окном на замер.</p>
+        <div class="convert">
+          <div>
+            <div class="price-xl">
+              от 2500 ₽/мп
+              <small>Двухуровневые натяжные потолки · Новосибирск и НСО</small>
+            </div>
+            <div class="chips" aria-label="Что учитываем">
+              <span class="chip">Периметр уровней</span>
+              <span class="chip">Фактура полотна</span>
+              <span class="chip">Свет</span>
+              <span class="chip">Геометрия</span>
+            </div>
+            <p style="margin-top: 1rem; color: var(--muted); max-width: 38ch;">
+              Собственное производство — без переплаты посредникам. Рассрочка от партнёра по запросу.
+            </p>
+          </div>
+          <form class="form" action="#" method="post" onsubmit="event.preventDefault(); document.getElementById('ok-b').hidden=false;">
+            <div>
+              <label for="room-b">Комната</label>
+              <select id="room-b" name="room">
+                <option>Гостиная / зал</option>
+                <option>Спальня</option>
+                <option>Кухня</option>
+                <option>Ванная</option>
+                <option>Вся квартира</option>
+              </select>
+            </div>
+            <div>
+              <label for="phone-b">Телефон*</label>
+              <input id="phone-b" name="phone" type="tel" placeholder="+7 ___ ___-__-__" required autocomplete="tel" />
+            </div>
+            <div>
+              <label for="name-b">Имя</label>
+              <input id="name-b" name="name" type="text" placeholder="Как обращаться" autocomplete="name" />
+            </div>
+            <label class="form__legal">
+              <input type="checkbox" required checked />
+              <span>Согласен с политикой ПДн и пользовательским соглашением</span>
+            </label>
+            <button class="btn btn--dark" type="submit">Получить расчёт</button>
+            <p class="form__ok" id="ok-b" hidden>Заявка отправлена. Перезвоним в ближайшее время.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" style="background: linear-gradient(180deg, transparent, rgba(235,232,225,0.65));">
+      <div class="wrap">
+        <p class="eyebrow">Процесс</p>
+        <h2 class="title">Четыре шага до готового потолка</h2>
+        <p class="lead">Прозрачный порядок работ — чтобы понимать, что происходит после заявки.</p>
+        <div class="timeline">
+          <article class="timeline__item">
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <div>
+              <h3>Заявка</h3>
+              <p>Звонок или форма. Фиксируем адрес и удобное окно.</p>
+            </div>
+          </article>
+          <article class="timeline__item">
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <div>
+              <h3>Замер</h3>
+              <p>Бесплатно. Снимаем размеры, выбираем уровни и свет.</p>
+            </div>
+          </article>
+          <article class="timeline__item">
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <div>
+              <h3>Производство</h3>
+              <p>Полотно готовим сами — контроль качества и цены.</p>
+            </div>
+          </article>
+          <article class="timeline__item">
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <div>
+              <h3>Монтаж</h3>
+              <p>1–3 дня. Сдача и гарантийные обязательства.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="title">Ответы до звонка</h2>
+        <div class="faq">
+          <details open>
+            <summary>Почему цена указана за погонный метр?</summary>
+            <p>У двухуровневых конструкций основной расход — периметр каркаса/уровня. Площадь полотна и свет считаем отдельно после замера.</p>
+          </details>
+          <details>
+            <summary>Можно ли без нагрева газа?</summary>
+            <p>При необходимости работаем без газа. Используем профессиональное оборудование, монтаж по технологии и без лишней пыли.</p>
+          </details>
+          <details>
+            <summary>Что с гарантией и сервисом?</summary>
+            <p>10 лет гарантии на потолки. Бесплатное обслуживание и слив воды — часть сервиса компании Алион в Новосибирске.</p>
+          </details>
+          <details>
+            <summary>Делаете всю квартиру?</summary>
+            <p>Да. При заказе всей квартиры часто доступны акции (например, потолок в ванную в подарок — уточняйте актуальную акцию).</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <div class="band">
+      <div class="wrap band__row">
+        <div>
+          <h2>Вызвать специалиста бесплатно</h2>
+          <p style="color: var(--muted); margin-top: 0.5rem; max-width: 40ch;">
+            Новосибирск, Сибирская, 57 · перезвоним и согласуем выезд
+          </p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+          <a class="btn btn--fill" href="#calc">Оставить телефон</a>
+          <a class="btn btn--line" href="tel:+73832078847">8 (383) 207-88-47</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer__grid">
+      <div>
+        <strong>Алион</strong>
+        Натяжные потолки под ключ в Новосибирске и области
+      </div>
+      <div>
+        <strong>Контакты</strong>
+        <a href="mailto:alion-nsk@mail.ru">alion-nsk@mail.ru</a><br />
+        <a href="tel:+73833805288">8 (383) 380-52-88</a>
+      </div>
+      <div>
+        <strong>Адрес</strong>
+        г. Новосибирск, ул. Сибирская, 57
+      </div>
+    </div>
+  </footer>
+
+  <div class="dock" aria-label="Мобильные действия">
+    <a class="btn btn--line" href="tel:+73832078847">Звонок</a>
+    <a class="btn btn--fill" href="#calc">Смета</a>
+  </div>
+</body>
+</html>

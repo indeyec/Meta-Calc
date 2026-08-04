@@ -1,0 +1,15 @@
+---
+description: Code map and Cursor rules — keep in sync after structural changes
+globs:
+  - docs/map.md
+  - docs/**/INDEX.md
+  - .cursor/rules/**
+  - AGENTS.md
+---
+
+# Code map and rules after changes
+
+- **After any edit** that changes **paths, new files/folders**, or **module boundaries** reflected in the map or `.cursor/rules/` — **immediately update** relevant references (map and rules must not lie about the repo).
+- **After new functionality** or **major refactoring**: update the **map** (what lives where, with **path links**); for stable boundaries — **add or update** a narrow rule in `.cursor/rules/` (`.mdc` per layer/module) with key paths and scope. Global doc/size requirements — [`project-architecture.mdc`](./project-architecture.mdc).
+- Map format — [`documentation-structure.mdc`](./documentation-structure.mdc).
+- On file rename/move — **immediately** fix map and affected rules.

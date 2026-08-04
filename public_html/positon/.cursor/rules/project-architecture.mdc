@@ -1,0 +1,31 @@
+---
+description: Architecture — file size limits, docs structure (customize per stack)
+globs:
+  - docs/**
+---
+
+# Architecture and documentation
+
+Bootstrap — [`agent-context.mdc`](./agent-context.mdc). Project-specific invariants — add a separate `.mdc` with `globs` when stable.
+
+## File size limits (customize)
+
+Replace examples below with your stack. Split when exceeded.
+
+| Context | Guideline | On growth |
+|---------|-----------|-----------|
+| Service / module file | ≤ ~400 lines | Extract package/file by meaning |
+| DB migration | ≤ ~300 lines logic | New revision file |
+| UI page / component | ≤ ~250 lines | Subcomponents, hooks, `*.ts` |
+| Thin entry (route handler, controller) | Thin only | Logic in dedicated module |
+
+## Documentation
+
+- `docs/PROJECT.md` — passport; `docs/map.md` — map; `docs/INDEX.md` — table of contents if used.
+- New module → file in `docs/architecture/` or `docs/<topic>/` + row in map.
+- No megafiles; long instructions in `docs/`, not in chat.
+
+## Cursor rules
+
+- Stable layer boundary → narrow `.mdc` with `globs`.
+- Don't bloat `alwaysApply`: details in `docs/` + globs ([`code-map-and-rules.mdc`](./code-map-and-rules.mdc)).

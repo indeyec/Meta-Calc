@@ -1,0 +1,14 @@
+---
+description: Code quality — cleanliness, naming, comments, DRY
+alwaysApply: true
+---
+
+# Code conventions
+
+- **Clean code**: no commented-out code, unused imports, dead variables.
+- **Generated code**: don't edit by hand — regenerate from source.
+- **Naming**: by meaning; match neighboring files.
+- **Comments**: non-obvious logic only.
+- **DRY**: block repeated ≥3 times → extract unless it hurts readability.
+- **TDD**: [`agent-workflow.mdc`](./agent-workflow.mdc).
+- **Module size**: [`project-architecture.mdc`](./project-architecture.mdc).

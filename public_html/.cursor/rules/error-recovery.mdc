@@ -1,0 +1,13 @@
+---
+description: Self-correction on errors — diagnostics, attempt limit, preflight checks
+alwaysApply: true
+---
+
+# Errors and self-correction
+
+- **User-reported runtime error** (browser console, network 4xx/5xx, stack trace): if local stack is running — **collect logs first** (service logs, app stdout, container logs per `AGENTS.md` / `README.md`), **then** open code and hypothesize. Don't substitute missing logs with guesses: if stack isn't running — state what was checked (process/log) and what's missing.
+- **Command / build / lint error**: **read the output** first, diagnose the cause, fix — don't blindly retry the same command.
+- **Limit**: max **3 attempts** on the same error. After the third — report diagnosis to user and suggest options.
+- **Preflight**: before creating a file — check if it exists; before committing — `git status`; before installing deps — verify package manager config exists.
+- **Rollback**: if a change broke the build and a quick fix isn't obvious — revert the change and report.
+- **Container/registry errors** (`failed to fetch token`, registry auth) — usually **network or registry access**, not necessarily a Dockerfile bug; report honestly, don't mask as successful build. Post-change validation matrix — [`agent-workflow.mdc`](./agent-workflow.mdc) § Acceptance.

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Positon — Meta Calculator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page" data-testid="positon-page">
+      <header class="page-header">
+        <div class="page-header__top">
+          <a class="page-header__brand" href="/" data-testid="page-header-home-link">
+            <span class="page-header__logo" aria-hidden="true">MC</span>
+            <div>
+              <p class="page-header__product">Meta Calculator</p>
+              <h1 class="page-header__title">Positon</h1>
+              <p class="page-header__subtitle">Отчёты, посадочные и алерты</p>
+            </div>
+          </a>
+        </div>
+        <nav class="site-nav" aria-label="SEO-инструменты" data-testid="site-nav">
+          <p>Работает</p>
+          <ul class="site-nav__list">
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="/">Meta Calculator</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="/report">Report</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link site-nav__link--active" href="/positon/" aria-current="page">Positon</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="/wordstat-minusovka">Минусовка Вордстат</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="/checklist">SEO-чеклист</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="/geo-aio-checklist">GEO / AIO-аудит</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="/site-audit">Аудит сайта</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="/cluster-meta">Meta по кластерам</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="/internal-links">PageRank и перелинковка</a>
+            </li>
+          </ul>
+          <p>Прорабатывается, не совсем работает, но тыкать можно</p>
+          <ul class="site-nav__list">
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="/query-clustering">Кластеризация запросов</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="/seo-pipeline">SEO Pipeline</a>
+            </li>
+          </ul>
+        </nav>
+      </header>
+
+      <main class="container">
+        <section id="panel-projects" class="panel active">
+          <div class="toolbar">
+            <button id="btn-sync" class="btn primary">Синхронизировать</button>
+            <input id="filter-projects" type="search" placeholder="Поиск проекта…" />
+            <div id="status-badge" class="status-badge">Загрузка…</div>
+          </div>
+          <div id="projects-meta" class="meta"></div>
+          <div class="table-wrap">
+            <table id="projects-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Название</th>
+                  <th>Каталог</th>
+                  <th>Последняя проверка</th>
+                  <th>Фраз</th>
+                  <th>ТОП20 %</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="panel-top20" class="panel">
+          <div class="toolbar">
+            <label>
+              Project ID
+              <input id="top20-project-id" type="number" placeholder="11472" />
+            </label>
+            <label>
+              Дата (опц.)
+              <input id="top20-date" type="text" placeholder="29.07.2026" />
+            </label>
+            <label class="checkbox">
+              <input id="top20-save" type="checkbox" checked />
+              Сохранить снимок
+            </label>
+            <button id="btn-top20" class="btn primary">Получить ТОП20</button>
+            <button id="btn-top20-yandex" class="btn">Яндекс CSV</button>
+            <button id="btn-top20-google" class="btn">Google CSV</button>
+          </div>
+          <div id="top20-meta" class="meta"></div>
+          <pre id="top20-output" class="output"></pre>
+        </section>
+
+        <section id="panel-landing" class="panel">
+          <div class="toolbar column">
+            <label>
+              HTML экспорт №4 (Positon)
+              <input id="landing-file" type="file" accept=".html,text/html" />
+            </label>
+            <label class="checkbox">
+              <input id="landing-save" type="checkbox" checked />
+              Сохранить снимок
+            </label>
+            <div class="btn-row">
+              <button id="btn-landing-parse" class="btn">Парсинг</button>
+              <button id="btn-landing-report" class="btn primary">Отчёт по посадочным</button>
+            </div>
+          </div>
+          <div id="landing-meta" class="meta"></div>
+          <pre id="landing-output" class="output"></pre>
+        </section>
+
+        <section id="panel-alerts" class="panel">
+          <div class="toolbar column">
+            <label>
+              Project ID (ТОП20, опц.)
+              <input id="alert-project-id" type="number" placeholder="11472" />
+            </label>
+            <label>
+              HTML для landing diff (опц.)
+              <input id="alert-file" type="file" accept=".html,text/html" />
+            </label>
+            <label class="checkbox">
+              <input id="alert-dry-run" type="checkbox" checked />
+              Dry run (без email)
+            </label>
+            <div class="btn-row">
+              <button id="btn-alerts" class="btn primary">Запустить алерты</button>
+              <button id="btn-scheduler-cycle" class="btn">Цикл scheduler</button>
+            </div>
+          </div>
+          <div id="alerts-meta" class="meta"></div>
+          <pre id="alerts-output" class="output"></pre>
+        </section>
+      </main>
+
+      <footer class="page-footer">
+        <p>Калькулятор и аудит сайта · PDF-отчёты</p>
+      </footer>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="app.js?v=5" type="module"></script>
+  </body>
+</html>

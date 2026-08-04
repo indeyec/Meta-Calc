@@ -1,0 +1,44 @@
+{
+  "name": "positon-automation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "positon": "./dist/cli/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/web/main.js",
+    "dev": "npm run build --silent && node dist/web/main.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:ci": "npm run typecheck && npm run test",
+    "typecheck": "tsc --noEmit",
+    "positon": "npm run build --silent && node dist/cli/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.2.0",
+    "@types/node": "^26.1.2",
+    "@types/node-cron": "^3.0.11",
+    "@types/nodemailer": "^8.0.1",
+    "@types/supertest": "^7.2.1",
+    "supertest": "^7.2.2",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.10"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.0.2",
+    "cheerio": "^1.2.0",
+    "commander": "^15.0.0",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "multer": "^2.2.0",
+    "node-cron": "^4.6.0",
+    "nodemailer": "^9.0.3"
+  }
+}

@@ -1,0 +1,45 @@
+---
+description: Engineering cycle — task types, investigation, acceptance, completion report
+alwaysApply: true
+---
+
+# Agent workflow
+
+Bootstrap — [`agent-core.mdc`](./agent-core.mdc), [`agent-context.mdc`](./agent-context.mdc). TZ — [`tz-workflow.mdc`](./tz-workflow.mdc) when bridge `TZ:` is present.
+
+## Plan Mode
+
+Plan Mode or «planning only»: [`scope-fidelity.mdc`](./scope-fidelity.mdc) + [`plan-mode-fidelity.mdc`](./plan-mode-fidelity.mdc). Do — `TASK_*.md`, spec/status, bridge; read-only investigation; final refactor-TASK. Don't — code, migrations, test implementation, `[x]` without work.
+
+Implementation — Agent Mode or user «do it». Epic in Agent Mode — [`scope-fidelity.mdc`](./scope-fidelity.mdc) + [`tz-workflow.mdc`](./tz-workflow.mdc) § Implementation.
+
+## Task type
+
+- **Direct:** cosmetic, no behavior change — TDD optional; minimal diff. **Only** outside bridge `TZ:` and outside current TASK checklist.
+- **Investigation:** reproduce, vertical/horizontal trace; behavior change → **TDD**.
+
+## TDD (when applicable)
+
+New or changed observable logic — via TDD, unless **Direct**.
+
+**Cycle:** failing test → minimal code → green → refactor. Spike/stub without tests — item in TASK or explicit chat OK ([`scope-fidelity.mdc`](./scope-fidelity.mdc)).
+
+**Tools:** project test commands from `AGENTS.md` / `README.md` / package manifests; don't close without relevant test runs when behavior changed.
+
+## Investigation
+
+Runtime error from user (browser console, 4xx/5xx, stack trace): if local stack is running — **logs first** ([`error-recovery.mdc`](./error-recovery.mdc)), then code. Fix at the owning layer (UI → API → DB → infra — per project topology).
+
+## Acceptance and validation
+
+**Primary signal:** relevant tests green. **Lint/typecheck:** per `AGENTS.md`. **Infra/docker:** only when user requested or task explicitly touches it.
+
+Don't claim success without running checks when behavior changed — mark **partial** if skipped.
+
+## Decisions
+
+Low risk — proceed. Product forks — up to two options. Destructive — ask. When working on `tz/` — [`scope-fidelity.mdc`](./scope-fidelity.mdc) **overrides** «low risk»: don't narrow scope silently.
+
+## Completion protocol
+
+Briefly: what changed; root cause; layers touched; validation (**done / partial**); infra commands (run or skipped and why); docs; risks. Git — conventional commits; no commit/push without request ([`git-workflow.mdc`](./git-workflow.mdc)).

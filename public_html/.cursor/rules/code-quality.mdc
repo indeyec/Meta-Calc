@@ -1,0 +1,32 @@
+---
+description: Code quality and unified Definition of Done table
+alwaysApply: true
+---
+
+# Code quality
+
+TDD — [`agent-workflow.mdc`](./agent-workflow.mdc). Style — [`code-conventions.mdc`](./code-conventions.mdc). Size — [`project-architecture.mdc`](./project-architecture.mdc).
+
+## Flow
+
+- User-facing errors — follow project UX/error conventions (add a narrow `.mdc` with `globs` when stable).
+- Empty `catch` without «why» — forbidden.
+- Retry/webhook handlers → idempotency ([`safety-checks.mdc`](./safety-checks.mdc)).
+
+## Definition of done
+
+| # | Area | Requirement |
+|---|------|-------------|
+| 1 | Facts | Verified in repo; tests/lint run ([`ground-truth.mdc`](./ground-truth.mdc)) |
+| 2 | Code | Linter on touched paths |
+| 3 | Tests | TDD / updated tests ([`agent-workflow.mdc`](./agent-workflow.mdc)) |
+| 4 | Security | [`safety-checks.mdc`](./safety-checks.mdc) |
+| 5 | Layer | Follow existing patterns in repo (add invariants rule if project has them) |
+| 6 | Size | Limits or split in PR ([`project-architecture.mdc`](./project-architecture.mdc)) |
+| 7 | Docs | `docs/map.md`, architecture shard, `tz/` when applicable |
+| 8 | Handoff | `PROJECT_STATUS.md` ≤80 lines ([`docs/handoff.md`](../../docs/handoff.md)) |
+| 9 | Stack checks | Commands from `AGENTS.md` (lint, typecheck, e2e — per project) |
+| 10 | Infra | Only when task touches docker/CI — per `AGENTS.md` |
+| 11 | TZ | **## Outcome** in `TASK_*.md` ([`tz-workflow.mdc`](./tz-workflow.mdc)) |
+
+Skip inapplicable rows. Report — [`agent-workflow.mdc`](./agent-workflow.mdc).

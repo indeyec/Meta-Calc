@@ -1,0 +1,58 @@
+---
+description: Chat entry point — reading order, handoff, rule priority, PROJECT_STATUS updates
+alwaysApply: true
+---
+
+# Agent context (orientation and continuity)
+
+New chats have **no memory**. Handoff: **`PROJECT_STATUS.md`** → **`AGENTS.md`**. Bootstrap sequence — **only here** (engineering cycle — [`agent-workflow.mdc`](./agent-workflow.mdc)).
+
+## Reading order
+
+| Step | What | When |
+|------|------|------|
+| 1 | `PROJECT_STATUS.md` | Every chat |
+| 2 | `AGENTS.md` | Every chat |
+| 3a | Bridge `TZ: …` → `tz/status/…/TZ_*_STATUS.md` + one `TASK_*.md` | TZ-driven work |
+| 3b | [`tz-workflow.mdc`](./tz-workflow.mdc) § History | «How was it implemented» — not code-first |
+| 4 | One doc: `docs/PROJECT.md` → `docs/map.md` or one architecture shard | New scope |
+| 5 | Source code | `grep`/`glob` → `read` with `offset`/`limit` |
+
+Focus / in progress / blockers / next — **from files**, not guesses.
+
+## Rule priority (conflicts)
+
+1. Chat · 2. [`ground-truth.mdc`](./ground-truth.mdc) · 3. [`safety-checks.mdc`](./safety-checks.mdc) · 4. DoD [`code-quality.mdc`](./code-quality.mdc) · 5. Project invariants (if any — see `AGENTS.md`) · 6. Narrow `globs` (incl. [`scope-fidelity.mdc`](./scope-fidelity.mdc) when `tz/` / bridge `TZ:`) and skills by path.
+
+## Scale (Tier 0 by default)
+
+| Tier | When |
+|------|------|
+| 0 | Handoff + map + narrow scope |
+| 1 | One architecture shard (signal: 2+ apps, cross-layer contract, auth/billing, bridge in `PROJECT_STATUS`) |
+
+Tier 1: `docs/architecture/` index → **one** shard; no repo-wide scan.
+
+## Session
+
+- One logical task; scope in **In progress**.
+- Contract first; shared modules → `grep` call sites.
+- Focus change / blocker → update `PROJECT_STATUS.md`.
+- Handoff details — only [`docs/handoff.md`](../../docs/handoff.md) (don't duplicate tables here).
+
+## End of task
+
+`PROJECT_STATUS.md`: `Last updated`, ≤80 lines, **exactly five** `##` sections — see [`docs/handoff.md`](../../docs/handoff.md).
+
+## Triggers
+
+- «status» → brief from `PROJECT_STATUS`.
+- «how was it implemented» → step 3b.
+- **Plan Mode** / «planning only» → [`plan-mode-fidelity.mdc`](./plan-mode-fidelity.mdc) + [`agent-workflow.mdc`](./agent-workflow.mdc) § Plan Mode.
+- **Epic / bridge `TZ:`** → [`scope-fidelity.mdc`](./scope-fidelity.mdc) + one current TASK.
+
+## Forbidden
+
+- Stale `PROJECT_STATUS` after code/doc changes
+- Reading all `tz/status/*` or all `TASK_*.md` in one chat
+- Duplicating long narratives in `PROJECT_STATUS` and `AGENTS.md`

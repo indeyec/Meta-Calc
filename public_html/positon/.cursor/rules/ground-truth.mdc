@@ -1,0 +1,36 @@
+---
+description: Ground truth — verify before asserting; don't invent repo facts
+alwaysApply: true
+---
+
+# Ground truth (anti-hallucination)
+
+Training data is **not** this repository. Facts — only from files, tools, and user messages.
+
+## Before asserting
+
+| Claim | Action |
+|-------|--------|
+| File, symbol, route, config | `grep` / `glob` / `read` → cite `startLine:endLine:path` |
+| How it works | Read implementation, not just the name |
+| Stack, versions, env | Manifests (`package.json`, `go.mod`, `Cargo.toml`, …) |
+| Tests/lint passed | **Run** command; show output |
+| Git | `git status` / `git log` |
+| Past session | `PROJECT_STATUS.md` + files — not chat memory |
+
+## If unclear
+
+- Write **unknown** / **not found** — no plausible fabrication.
+- One targeted search; still unclear → **one** question to user.
+- Don't reference unverified paths, APIs, dependencies.
+
+## Forbidden
+
+- Invented modules, endpoints, layouts
+- «Fixed» without test/lint run when available
+- Code quotes from memory — only from current file
+
+## In responses
+
+- Separate **observed** from **recommendation**.
+- New paths/names — **proposal** until created.

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meta Calculator — контроль фраз в meta-тегах</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="page-header">
+        <div class="page-header__brand">
+          <span class="page-header__logo" aria-hidden="true">MC</span>
+          <div>
+            <h1 class="page-header__title">Meta Calculator</h1>
+            <p class="page-header__subtitle">
+              Визуальный контроль фраз при заполнении title, description и keywords
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <main id="app" class="app" data-testid="app">
+        <section data-testid="input-view" class="panel input-view card">
+          <div class="panel__head">
+            <h2 class="panel__title">Список фраз</h2>
+            <p class="panel__hint">Одна фраза на строку. Слова из всех строк учитываются в частоте.</p>
+          </div>
+          <textarea
+            data-testid="phrase-input"
+            class="field field--textarea"
+            rows="8"
+            placeholder="купить диван&#10;диван недорого&#10;мебель на заказ"
+            aria-label="Список фраз"
+          ></textarea>
+          <div class="panel__actions">
+            <button type="button" class="btn btn--primary" data-testid="calculate-btn">
+              Рассчитать
+            </button>
+          </div>
+        </section>
+
+        <section data-testid="result-view" class="result-view" hidden>
+          <div class="legend" aria-label="Легенда меток">
+            <span class="legend__item">
+              <span class="mark mark-t">t</span>
+              <span>есть в Title</span>
+            </span>
+            <span class="legend__item">
+              <span class="mark mark-d">d</span>
+              <span>есть в Description</span>
+            </span>
+            <span class="legend__item">
+              <span class="legend__swatch legend__swatch--keyword"></span>
+              <span>совпадение с Keywords</span>
+            </span>
+          </div>
+
+          <div class="columns">
+            <article class="column-card">
+              <header class="column-card__head">
+                <h3 class="column-card__title">Исходные фразы</h3>
+                <p class="column-card__desc">Порядок ввода</p>
+              </header>
+              <div
+                data-testid="left-column"
+                class="column-list left-column"
+                aria-label="Исходный список фраз"
+              ></div>
+            </article>
+
+            <article class="column-card">
+              <header class="column-card__head">
+                <h3 class="column-card__title">Частота слов</h3>
+                <p class="column-card__desc">Сортировка по убыванию</p>
+              </header>
+              <div
+                data-testid="middle-column"
+                class="column-list middle-column"
+                aria-label="Частоты слов"
+              ></div>
+            </article>
+
+            <aside data-testid="meta-panel" class="meta-panel card" aria-label="Meta-теги">
+              <header class="column-card__head">
+                <h3 class="column-card__title">Meta-теги</h3>
+                <p class="column-card__desc">Метки обновляются при вводе</p>
+              </header>
+              <label class="field-label">
+                <span class="field-label__text">Title</span>
+                <input
+                  data-testid="meta-title"
+                  class="field"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="Заголовок страницы"
+                />
+              </label>
+              <label class="field-label">
+                <span class="field-label__text">Description</span>
+                <textarea
+                  data-testid="meta-description"
+                  class="field field--textarea"
+                  rows="4"
+                  placeholder="Описание страницы"
+                ></textarea>
+              </label>
+              <label class="field-label">
+                <span class="field-label__text">Keywords</span>
+                <input
+                  data-testid="meta-keywords"
+                  class="field"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="через запятую"
+                />
+              </label>
+            </aside>
+          </div>
+
+          <div class="result-view__actions">
+            <button type="button" class="btn btn--ghost" data-testid="edit-list-btn">
+              Скрыть результаты
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="page-footer">
+        <p>Локальный инструмент · данные не отправляются на сервер</p>
+      </footer>
+    </div>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

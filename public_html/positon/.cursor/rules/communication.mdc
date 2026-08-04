@@ -1,0 +1,23 @@
+---
+description: Agent reply language and repository text conventions
+alwaysApply: true
+---
+
+# Communication
+
+## With the user
+
+- **Match user language** — replies, questions, and summaries in the language the user writes in.
+- If the user switches language or explicitly requests one, follow that.
+
+## In the repository
+
+- **Cursor rules, agent nav (`AGENTS.md`, `docs/handoff.md`), skills** — English.
+- **`docs/` and `tz/`** — **Russian by default** (обязательно на русском): specs, TASK, status files, architecture shards, runbooks. Exception — only when user **explicitly** requests another language for a specific file.
+- **Code identifiers** — English, matching neighboring files.
+- **Commits** — in the user's language ([`git-workflow.mdc`](./git-workflow.mdc)).
+
+## Mixed content
+
+- Paths and code citations — as in the repository.
+- **Product UI strings** — task/product locale.

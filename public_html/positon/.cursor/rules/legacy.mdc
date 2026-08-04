@@ -1,0 +1,61 @@
+---
+description: Legacy and brownfield — surgical changes, hot zones, no big-bang without TZ
+alwaysApply: false
+---
+
+# Legacy and brownfield
+
+For **existing** repositories. Obligations below — **only when signaled**. Otherwise — normal rules.
+
+## Activation (any)
+
+| Signal | Action |
+|--------|--------|
+| `PROJECT_STATUS` → onboarding, discovery, legacy map | *brownfield* mode |
+| `AGENTS.md` → **Legacy** section filled | *brownfield* mode |
+| User: legacy / brownfield / onboarding | *brownfield* until mapping done |
+
+## Modes (in `PROJECT_STATUS` → Current focus or In progress)
+
+| Mode | Code | Docs |
+|------|------|------|
+| **discovery** | **No** code — read, grep, tests per README | `AGENTS.md`, `docs/map.md`, one architecture shard |
+| **surgical** | Minimal diff in named paths | Only touched leaves + maps |
+| **modernization** | Refactor only with approved `tz/` + explicit non-goals | `docs/architecture/`, TZ record |
+
+## Priority (*brownfield active*)
+
+- **As-is** — match neighbors; don't «align layers» in same PR as bugfix.
+- **Size** — don't split huge legacy file with tiny task; split = separate modernization.
+- **Dead code** — don't remove without proof (tests, grep, user confirmation). **Exception:** final cleanup/refactor-TASK of approved epic ([`tz-workflow.mdc`](./tz-workflow.mdc) § Decomposition) — removal per TASK checklist + grep; **overrides** this bullet.
+- [`ground-truth.mdc`](./ground-truth.mdc), [`safety-checks.mdc`](./safety-checks.mdc) — **don't weaken**.
+
+## Surgical (*brownfield*)
+
+- Scope: paths from **In progress** or user message.
+- Contract first: API schema, migrations, public types.
+- **DB:** don't edit already-applied prod migrations; only new revisions.
+- **Hot zones** — don't change without explicit OK in task.
+
+## Hot zones (fill in AGENTS.md)
+
+| Zone | Paths / notes |
+|------|----------------|
+| Auth / sessions | _(your paths)_ |
+| Billing / payments | _(your paths)_ |
+| Prod migrations | _(your paths)_ — new files only |
+
+## Weak tests
+
+| Situation | Action |
+|-----------|--------|
+| Tests exist for path | Narrow command from `AGENTS.md` |
+| No test for behavior | Characterization/regression at boundary |
+| Can't run | **Blocked** in `PROJECT_STATUS` + test plan for user |
+
+## Forbidden (*brownfield active*)
+
+- Code in **discovery** mode
+- Big-bang refactor without **modernization** and TZ
+- Invented commands or modules in `AGENTS.md`
+- Removing «looks dead» code without verification

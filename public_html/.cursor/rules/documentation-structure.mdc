@@ -1,0 +1,14 @@
+---
+description: Documentation in docs/ — map, thematic folders, no monoliths
+globs: ["docs/**", "*.md"]
+---
+
+# Documentation (`docs/`)
+
+- Keep documentation in **`docs/`**. Prose language — [`communication.mdc`](./communication.mdc). Large topics — **separate files** or **shards** in subfolders (`docs/architecture/`, `docs/reference/`, `docs/development/`).
+- **`docs/PROJECT.md`** — short project passport for humans and agents; update when stack or system boundaries change.
+- **`docs/architecture/`** — decisions and flows; don't duplicate long chunks elsewhere — link.
+- **No monoliths**: split into logical files and cross-link.
+- Maintain a **map** at `docs/` root — `INDEX.md`, `README.md`, or `map.md` listing sections and links.
+- If Cursor skills registry exists (`docs/skills-index.md`) — link from the map.
+- New file in `docs/` — **update the map**. Path/module changes — see [`code-map-and-rules.mdc`](./code-map-and-rules.mdc).

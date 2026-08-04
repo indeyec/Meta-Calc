@@ -1,0 +1,182 @@
+---
+description: TZ workflow — specs/status/tasks, Outcome, history, bridge in PROJECT_STATUS
+globs:
+  - tz/**
+  - PROJECT_STATUS.md
+---
+
+# Technical specification (`tz/`)
+
+**Not full dev history** — episodic trail of multi-session epics. **Git** = code history; **`docs/`** = as-built; **`tz/`** = why and which **steps** per topic.
+
+## When agent opens `tz/`
+
+| Situation | Action |
+|-----------|--------|
+| **In progress** in `PROJECT_STATUS` contains `TZ:` | Active topic → § Active work |
+| «How was it implemented» / past epic / keyword | § History |
+| New multi-session epic | Create/approve spec; § When to open a topic |
+| Bugfix, small change, one session | **No** new TZ — git + targeted doc |
+| Otherwise | **Don't** read all of `tz/` |
+
+## Directory layout
+
+| File / dir | Purpose |
+|------------|---------|
+| **`tz/BOARD.md`** | Board: in progress, blocked, backlog, drafts (≤~40 lines); sync with `PROJECT_STATUS` |
+| **`tz/STATUS.md`** | Catalog of **active** topics: topic → spec → status; «stage» column — **one word** |
+| **`tz/ARCHIVE.md`** | Shipped epics (row moved from `STATUS` on ship) |
+| **`tz/specs/<topic>/`** | Spec: **`TZ_<topic>.md`** |
+| **`tz/status/<topic>/`** | **`TZ_<topic>_STATUS.md`** — stage, current TASK, next, all TASKs (≤~40 lines) |
+| **`tz/tasks/<topic>/`** | **`TASK_<short>.md`** — checklist + **## Outcome** |
+| **`tz/status/_TEMPLATE.md`** | Template for `TZ_*_STATUS` |
+
+- Before bulk implementation — spec in **`tz/specs/<topic>/TZ_<topic>.md`**.
+- While spec **not approved** by user — no bulk implementation; editing `TZ_*.md` is OK.
+- After approval — **`TASK_*.md`** with links in spec and **`TZ_*_STATUS.md`**; one catalog row in **`tz/STATUS.md`** (no TASK list there).
+- Each task: checklist `- [ ]` / `- [x]` and **## Outcome** section (template below).
+
+## Decomposition (required)
+
+When approving spec and splitting into **`TASK_*.md`**:
+
+**Last epic task** always targets **code refactor/hygiene** after functional steps. Don't defer to «later».
+
+| Final TASK — typical | Don't mix with functional steps |
+|----------------------|----------------------------------|
+| remove dead / transitional code (re-exports, legacy branches, temp flags) | new features, API/schema changes |
+| dedup, align with repo conventions | |
+| module size limits ([`project-architecture.mdc`](./project-architecture.mdc)) | |
+| `docs/map.md` when paths change | |
+| lint and tests — 0 regressions | |
+
+**Naming:** `TASK_<N>_cleanup.md`, `TASK_<N>_refactor.md`, `TASK_*_strip_*`, `TASK_*_dead_*` — by topic meaning.
+
+**In spec** `TZ_*.md` (table/phase list) and in **`TZ_*_STATUS.md` → Tasks** — final row is this TASK.
+
+**Exceptions:**
+
+- epic is entirely refactor (`tech_debt`, `code_audit`, …) — last TASK still closes hygiene within topic;
+- bugfix / one session **without** new TZ (see § When agent opens `tz/`).
+
+**Forbidden:** close epic (`shipped` / `SHIPPED`) without completed final refactor-TASK if listed in spec.
+
+## Plan Mode
+
+[`scope-fidelity.mdc`](./scope-fidelity.mdc) · [`plan-mode-fidelity.mdc`](./plan-mode-fidelity.mdc) · [`agent-workflow.mdc`](./agent-workflow.mdc) § Plan Mode. Focus — new/refined TASKs; on decomposition — § Decomposition (final TASK = refactor).
+
+### Coverage matrix (required for new decomposition)
+
+In `TZ_*_STATUS.md` or `TZ_*.md` — table:
+
+| Spec item / requirement | TASK |
+|-------------------------|------|
+| … | `TASK_01_….md` |
+
+Each spec line — one TASK or explicit «covered in TASK_N». Lines without TASK = plan not ready.
+
+## Active work
+
+1. `PROJECT_STATUS.md` → bridge `TZ: <topic> — …`
+2. **`tz/status/<topic>/TZ_<topic>_STATUS.md`** (stage, links)
+3. **One** current **`tz/tasks/<topic>/TASK_*.md`**
+4. When editing code — **`tz/specs/<topic>/TZ_<topic>.md`**
+5. Schema/contract — **`docs/architecture/`** (one shard)
+
+## Implementation (Agent Mode)
+
+When bridge `TZ:` — [`scope-fidelity.mdc`](./scope-fidelity.mdc). Closing a task — § Closing a task below.
+
+## History (cheap path — in order)
+
+1. **`tz/BOARD.md`** (active) or **`tz/STATUS.md`** / **`tz/ARCHIVE.md`** — find topic; else `rg -l '<keyword>' tz/`
+2. Pick ≤**3** topics (`<topic>`)
+3. Per topic: **`TZ_*_STATUS.md`** (brief) → **## Outcome** in mentioned **`TASK_*.md`** (relevant tasks only)
+4. Optional **`tz/status/<topic>/SHIPPED.md`** — if exists
+5. As-built — **`docs/`**; don't confuse with implementation journal
+6. Code / git if still unclear
+
+**Max 3 topics** per question. More matches — list slugs and narrow in next chat.
+
+**Forbidden:** open all `tz/status/*` and all `TASK_*.md` in one chat; history from code only without index.
+
+## Closing a task (required)
+
+1. Checklist `[x]`.
+2. **## Outcome** (2–5 lines or bullets):
+   - what changed;
+   - **paths**;
+   - which tests/commands ran.
+3. Optional: PR, deploy, migration.
+4. Update stage in `TZ_*_STATUS.md` (brief).
+
+**Forbidden:** `[x]` without filled Outcome (except explicit «task draft» before work starts).
+
+### `TASK_*.md` template
+
+```markdown
+## Checklist
+- [ ] …
+
+## Outcome
+_(required before closing)_
+- **Done:**
+- **Paths:**
+- **Tests:**
+```
+
+## Shipping an epic (optional, large topics)
+
+1. All closed tasks have **Outcome**.
+2. **`tz/status/<topic>/SHIPPED.md`**: date, what shipped, key decisions, paths, deploy/migrations.
+3. `TZ_*_STATUS.md` — stage «shipped»; link to `SHIPPED.md`.
+4. Remove topic row from `tz/STATUS.md` → **add** to `tz/ARCHIVE.md`; remove from «In progress» in `tz/BOARD.md`.
+5. If needed — row in `docs/map.md` / architecture; **don't** duplicate full spec.
+
+## `tz/BOARD.md` — board (humans + overview)
+
+- Sections: **In progress**, **Blocked**, **Backlog**, **Draft**; optional link to **ARCHIVE**.
+- When `PROJECT_STATUS` changes (focus / In progress / Blocked) — update matching rows in BOARD (one «now» phrase, no checklists).
+- **Forbidden:** list all `TASK_*.md`; duplicate Outcome.
+
+## `tz/STATUS.md` — active topics catalog
+
+- Columns: topic, stage (one word), spec, topic status file.
+- **Forbidden:** list `TASK_*.md`; «last step», next steps (→ `TZ_*_STATUS`).
+
+## `tz/ARCHIVE.md` — shipped topics
+
+- Topic, ship date (if any), links to spec and `TZ_*_STATUS`.
+- Don't delete `tz/` folders after ship.
+
+## `TZ_*_STATUS.md` — required fields
+
+Template: **`tz/status/_TEMPLATE.md`**.
+
+| Field | Requirement |
+|-------|-------------|
+| **Stage** | `draft` \| `approved` \| `in progress` \| `shipped` \| `cancelled` |
+| **Updated** | ISO date |
+| **Spec** | link |
+| **Current task** | one link to `TASK_*.md` + «now» phrase |
+| **Next** | 1–3 items |
+| **Tasks** | all `TASK_*.md` for topic (only here) |
+
+## Bridge in `PROJECT_STATUS.md`
+
+```text
+TZ: <topic> — <stage> — tz/status/<topic>/TZ_<topic>_STATUS.md
+```
+
+One active topic per session unless user expanded scope.
+
+## Topic stages
+
+`draft` → `approved` → `in progress` → `shipped` | `cancelled`
+
+Don't delete topic folder after ship. Update «stage» column in `tz/STATUS.md` on stage change or ship.
+
+## New chat (with agent-context)
+
+1. `PROJECT_STATUS.md` → `AGENTS.md`
+2. Bridge `TZ:` → topic status → one TASK → spec if needed

@@ -1,0 +1,15 @@
+---
+description: Core agent behavior — priority, brevity, tokens, subagents
+alwaysApply: true
+---
+
+# Agent core
+
+- **Priority**: see single table in [`agent-context.mdc`](./agent-context.mdc) § Rule priority. [`AGENTS.md`](../../AGENTS.md) — navigation only.
+- **Language**: respond in the user's language. See [`communication.mdc`](./communication.mdc) for repo/docs/commits.
+- Be **concise**: essence, steps, result. No filler intros or redundant recaps.
+- **Token economy**: `grep`/`glob` before `read`; `read` with `offset`/`limit` on large files; code citations `startLine:endLine:path` (5–30 lines); parallel independent tool calls; minimal diff; don't echo large blocks unless asked.
+- **Response format**: don't repeat the user's question; prefer path references over full file copy.
+- **Break large tasks** into ordered subtasks. Subagents for broad exploration or parallel search when the IDE supports it.
+- **Chat context overload** — update `PROJECT_STATUS.md`, **## Outcome** in `TASK_*.md`, then new chat if needed.
+- **Bootstrap** — only [`agent-context.mdc`](./agent-context.mdc). **Engineering cycle** — [`agent-workflow.mdc`](./agent-workflow.mdc).

@@ -1,0 +1,29 @@
+---
+description: Plan Mode — full decomposition without scope self-simplification (v1/MVP/phase 2)
+globs:
+  - tz/**
+  - PROJECT_STATUS.md
+---
+
+# Plan Mode — plan fidelity
+
+Base rule — [`scope-fidelity.mdc`](./scope-fidelity.mdc) (final product, not MVP/v1; plan **and** implementation). Plan Mode details — [`agent-workflow.mdc`](./agent-workflow.mdc) § Plan Mode. **Strict requirements below.**
+
+Plan = **full scope from sources**, not a slice. Scope is cut **only by user** (chat or non-goals in `TZ_*.md`).
+
+## Inventory (before TASKs)
+
+`TZ_*.md` (every item) · chat + `PROJECT_STATUS` · one `docs/architecture/` shard · existing `TASK_*.md` and as-built in `docs/`.
+
+## Forbidden without user OK
+
+Scope self-simplification — canonical in [`scope-fidelity.mdc`](./scope-fidelity.mdc). Plan Mode additionally: skipping «obvious» (API/UI/admin/migrations/tests/docs from spec) · merging separate items · spec item without TASK · silent «light» fork choice.
+
+## Before delivering plan
+
+1. **Coverage matrix** in `TZ_*_STATUS.md` or `TZ_*.md` — every spec item → TASK (template in [`tz-workflow.mdc`](./tz-workflow.mdc) § Coverage matrix).
+2. **Out of scope** — separate list; only user-approved. «Deferred/v2» forbidden as wording.
+3. **Self-check:** spec line by line + `rg` on key terms.
+4. **Volume:** more TASKs/phases, not less functionality. Final refactor-TASK — [`tz-workflow.mdc`](./tz-workflow.mdc) § Decomposition.
+
+Forks → «open decision» + options in TASK, don't narrow scope. Overrides «low risk — proceed» ([`agent-workflow.mdc`](./agent-workflow.mdc) § Decisions).

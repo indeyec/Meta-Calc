@@ -1,0 +1,16 @@
+---
+description: Safety — no hardcoded secrets, destructive ops confirmation, dependencies, .env
+alwaysApply: true
+---
+
+# Safety and checks
+
+- **Secrets**: never hardcode keys, tokens, passwords. Use environment variables.
+- **Destructive ops**: `rm -rf`, `DROP`, `TRUNCATE`, `reset --hard` — only with explicit user confirmation.
+- **Dependencies**: don't invent package versions; use the package manager for the current version. Don't manually edit lockfiles unless project convention requires it.
+- **`.env`**: if needed — create `.env.example` with placeholders, not a real `.env`.
+- **Responses and logs**: don't print secrets or raw `.env`.
+- **Ports and processes**: don't kill others' processes to free a port — use another port, config, or isolation.
+- **Temp artifacts**: logs, screenshots, dumps — in `./.scratch/` (in `.gitignore`), don't clutter repo root with `tmp-*`.
+- **Product security**: don't weaken auth, validation, rate limits for task speed.
+- **CI/CD and heavy automation**: don't introduce without explicit user request.

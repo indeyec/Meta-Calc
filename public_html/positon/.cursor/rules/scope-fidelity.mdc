@@ -1,0 +1,18 @@
+---
+description: Scope fidelity — final product, not MVP/v1 (plan + epic implementation)
+globs:
+  - tz/**
+  - PROJECT_STATUS.md
+---
+
+# Scope fidelity (final product)
+
+**Does not apply:** **Direct** tasks, bugfix/small change without bridge `TZ:` and without `tz/tasks/` ([`tz-workflow.mdc`](./tz-workflow.mdc) § When agent opens `tz/`).
+
+**Final product** per approved spec — not MVP, v1, or a slice. Plan Mode **and** Agent Mode when `tz/` or bridge `TZ:`.
+
+**Forbidden without user OK:** v1, MVP, phase 2, deferred, «later»; skipping spec/TASK items; `[x]` without implementation; stubs instead of full solution (except spike in TASK or explicit chat OK).
+
+**Scope cuts:** only explicit chat or **Non-goals** in `TZ_*.md`. Otherwise — **Blocked**, not silent simplification.
+
+Plan Mode — [`plan-mode-fidelity.mdc`](./plan-mode-fidelity.mdc). Implementation — full TASK checklist, all TASKs + Outcome before ship, final refactor-TASK ([`tz-workflow.mdc`](./tz-workflow.mdc) § Decomposition). Overrides «low risk» in [`agent-workflow.mdc`](./agent-workflow.mdc) § Decisions).
